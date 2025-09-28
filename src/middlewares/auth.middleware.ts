@@ -25,14 +25,14 @@ export const authenticate = async (
 
     const decoded: DecodedToken | null = verifyToken(token);
 
-    if (!decoded || !decoded.id) {
+    if (!decoded || !decoded.userId) {
       return res.status(STATUS_CODES.UNAUTHORIZED).json({
         success: false,
         message: MESSAGES.INVALID_TOKEN,
       });
     }
 
-    const user = await User.findById(decoded.id).select('-password');
+    const user = await User.findById(decoded.userId).select('-password');
 
     if (!user || !user.isActive) {
       return res.status(STATUS_CODES.UNAUTHORIZED).json({

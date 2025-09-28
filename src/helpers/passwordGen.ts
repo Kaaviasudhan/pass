@@ -43,6 +43,11 @@ export const generateSecurePassword = (options: IPasswordOptions = {}): string =
 };
 
 export const assessPasswordStrength = (password: string): 'weak' | 'medium' | 'strong' => {
+  // Handle undefined or null password
+  if (!password || typeof password !== 'string') {
+    return 'weak';
+  }
+  
   let score = 0;
   
   // Length check

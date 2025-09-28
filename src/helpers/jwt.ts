@@ -8,7 +8,7 @@ const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN || '7d') as jwt.SignOptions['
 
 // Type for decoded JWT payload
 export interface DecodedToken extends JwtPayload {
-  id?: string;   // add your custom fields here
+  userId?: string;   // add your custom fields here
   email?: string;
 }
 

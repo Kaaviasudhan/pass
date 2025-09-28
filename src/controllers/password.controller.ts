@@ -147,6 +147,14 @@ export const createPassword = async (req: AuthRequest, res: Response) => {
     const { title, username, password, url, notes, category } = req.body;
     const userId = req.user._id;
 
+    // Validate required fields
+    if (!password) {
+      return res.status(STATUS_CODES.BAD_REQUEST).json({
+        success: false,
+        message: 'Password is required'
+      });
+    }
+
     // Assess password strength
     const passwordStrength = assessPasswordStrength(password);
 
